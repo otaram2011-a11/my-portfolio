@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO Meta Tags (business class) -->
+  <meta name="description" content="Otaram A – 9th grade full‑stack prodigy. Enterprise‑grade projects, system design, DSA & modern UI with glassmorphism + motion.">
+  <meta name="keywords" content="Full Stack Developer, React, Node.js, MongoDB, Portfolio, Otaram, 9th Grade, Business Class, Glassmorphism, Framer Motion">
+  <meta name="author" content="Otaram A">
+  <title>Otaram A · full‑stack · business portfolio</title>
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- ULTRA PREMIUM BUSINESS COLOR PALETTE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg-dark: #0b0c10;
+      --bg-card: #1a1e2b;
+      --surface: #252b3d;
+      --primary-glow: #4f8cff;
+      --accent-gold: #c6a43f;
+      --text-primary: #f0f3fa;
+      --text-secondary: #b0b9d0;
+      --glass-edge: rgba(255, 255, 255, 0.06);
+      --glass-shine: rgba(255, 255, 255, 0.02);
+      --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    body {
+      background: radial-gradient(circle at 30% 10%, #1e2a3a, var(--bg-dark) 80%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    /* animated grain overlay (premium texture) */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjc0IiBudW1PY3RhdmVzPSIzIiAvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNmKSIgb3BhY2l0eT0iMC4wMjUiIC8+PC9zdmc+');
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 1;
+    }
+
+    /* glassmorphism premium */
+    .glass-premium {
+      background: rgba(20, 25, 36, 0.7);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid var(--glass-edge);
+      border-radius: 2.5rem;
+      box-shadow: var(--shadow-heavy);
+    }
+    section {
+      margin: 5rem 0;
+      padding: 3rem 2.5rem;
+      background: rgba(15, 19, 28, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(79, 140, 255, 0.15);
+      border-radius: 3rem;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    section::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -20%;
+      width: 140%; height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(79,140,255,0.08), transparent 70%);
+      z-index: -1;
+    }
+
+    h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2.5rem;
+      display: inline-block;
+      border-left: 6px solid var(--primary-glow);
+      padding-left: 1.8rem;
+    }
+
+    /* motion classes */
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 60px -10px rgba(0, 120, 255, 0.3), 0 0 0 1px rgba(255,215,0,0.3) inset;
+    }
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+    .glow-pulse {
+      animation: glowPulse 3s infinite;
+    }
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 0 0 rgba(79, 140, 255, 0.4); }
+      50% { box-shadow: 0 0 30px 8px rgba(79, 140, 255, 0.6); }
+      100% { box-shadow: 0 0 0 0 rgba(79, 140, 255, 0.4); }
+    }
+
+    /* navigation ultra clean */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      margin: 2rem auto;
+      width: 95%;
+      background: rgba(10, 15, 25, 0.7);
+      backdrop-filter: blur(16px);
+      border-radius: 80px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 10px 30px -10px black;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #fff, var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      margin-left: 2.2rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover {
+      color: white;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0%; height: 2px;
+      background: var(--primary-glow);
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO - executive presence */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(20, 30, 45, 0.5);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 4rem;
+      padding: 3rem 3.5rem;
+      box-shadow: var(--shadow-heavy);
+    }
+    .hero-content h1 {
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff, var(--primary-glow), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-tagline {
+      font-size: 1.4rem;
+      color: var(--text-secondary);
+      margin: 1.8rem 0;
+      border-left: 3px solid var(--primary-glow);
+      padding-left: 1.5rem;
+    }
+    .premium-badge {
+      display: inline-block;
+      background: rgba(79, 140, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255,215,0,0.2);
+      font-size: 0.95rem;
+      color: #cfd9ff;
+    }
+    .hero-contact {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem;
+    }
+    .hero-contact i { color: var(--accent-gold); width: 28px; }
+
+    /* SKILLS with business cards */
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+    }
+    .skill-cat {
+      background: rgba(30, 35, 48, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 2rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,215,0,0.15);
+      transition: 0.3s;
+    }
+    .skill-cat:hover { background: rgba(40, 48, 68, 0.8); border-color: var(--primary-glow); }
+    .skill-cat h3 { color: var(--accent-gold); margin-bottom: 1.5rem; font-weight: 600; }
+    .skill-items span {
+      display: inline-block;
+      background: linear-gradient(145deg, #1e2a3a, #0f1622);
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      margin: 0.4rem 0.3rem;
+      border: 1px solid #2a3442;
+      color: #ccd9f0;
+      font-weight: 500;
+    }
+
+    /* PROJECTS - business class */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2.2rem;
+    }
+    .project-card {
+      background: rgba(22, 28, 40, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 2.2rem;
+      border-radius: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 20px 35px -10px black;
+      transition: 0.4s;
+    }
+    .project-card:hover {
+      border-color: var(--primary-glow);
+      transform: scale(1.02) translateY(-6px);
+    }
+    .project-tech span {
+      background: #0f1a24;
+      color: #9bbaff;
+      padding: 0.3rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      border: 1px solid #2e405b;
+    }
+    .proj-links a {
+      color: var(--text-secondary);
+      margin-right: 1.8rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .proj-links a:hover { color: var(--accent-gold); }
+
+    /* system design / DSA */
+    .design-dsa-wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .premium-block {
+      background: rgba(18, 24, 34, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      border: 1px solid rgba(198, 164, 63, 0.2);
+    }
+
+    /* INTERVIEW cards */
+    .interview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .interview-card {
+      background: #1d2533;
+      padding: 1.8rem;
+      border-radius: 2rem;
+      border-left: 4px solid var(--primary-glow);
+      transition: 0.2s;
+    }
+
+    /* certifications */
+    .certs-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .cert-badge {
+      background: linear-gradient(145deg, #1f2a39, #0f1625);
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255,215,0,0.3);
+      font-weight: 500;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+    }
+
+    /* contact form premium */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+    .contact-form {
+      flex: 1;
+      background: rgba(16, 22, 32, 0.7);
+      padding: 2.5rem;
+      border-radius: 2.8rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,215,0,0.2);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 1.2rem 1.8rem;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid #2d3c4e;
+      border-radius: 50px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-glow);
+      box-shadow: 0 0 0 3px rgba(79,140,255,0.2);
+    }
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 2.5rem;
+      margin-right: 2rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover { color: var(--accent-gold); transform: scale(1.1); }
+
+    /* fun micro-interactions */
+    .cursor-follower {
+      pointer-events: none;
+      position: fixed;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(79,140,255,0.15);
+      border: 2px solid rgba(198,164,63,0.4);
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s, width 0.2s, height 0.2s;
+      z-index: 999;
+      backdrop-filter: blur(2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid rgba(255,215,0,0.2);
+      margin-top: 5rem;
+    }
+    @media (max-width: 800px) {
+      h2 { font-size: 2.4rem; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .design-dsa-wrapper, .interview-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- motion cursor follower (fun) -->
+  <div class="cursor-follower" id="cursor"></div>
+
+  <div class="container">
+    <nav>
+      <div class="logo">OTARAM.A</div>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#interview">IQ</a><a href="#contact">Contact</a>
+      </div>
+      <span class="premium-badge"><i class="fas fa-crown" style="color:gold;"></i></span>
+    </nav>
+
+    <!-- HERO with strong motion -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <span class="premium-badge float-animation"><i class="fas fa-bolt"></i> full‑stack architect (in making)</span>
+        <h1 class="gradient-text">Otaram .A <br> <span style="font-size: 3rem;">building enterprise‑grade</span></h1>
+        <p class="hero-tagline">⚡ 4 production apps · system design </p>
+        <div class="hero-contact">
+          <span><i class="fas fa-phone-alt"></i> 9943553010</span>
+          <span><i class="fas fa-envelope"></i> otaram2011@gmail.com</span>
+          <span><i class="fas fa-map-pin"></i> Kumbakonam</span>
+        </div>
+      </div>
+      <div class="hero-avatar float-animation">
+        <div style="width: 180px; height:180px; background: radial-gradient(circle at 30% 30%, #4f8cff, #0f1a2b); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 4.5rem; box-shadow: 0 20px 40px black; border: 3px solid gold;">
+         <div></div>
+          <img src="photo.png" width="130" height="160" style="border-radius: 50%; border: 2px solid white; object-fit: cover;" alt="Otaram's photo">
+          </div>
+      </div>
+    </section>
+
+    <!-- ABOUT business -->
+    <section id="about" class="hover-lift">
+      <h2>👔 About Me</h2>
+      <p style="font-size: 1.4rem; max-width: 1000px; color: #ccd9f0;">I'm Otaram, a 9th standard student with the mindset of a senior architect. I architect full‑stack solutions using React, Node.js, and MongoDB. My problem‑solving approach combines clean code with scalability — already 4 real‑world projects deployed. I thrive on complexity: from CRM systems to real‑time chat.</p>
+    </section>
+
+    <!-- SKILLS with categories -->
+    <section id="skills">
+      <h2>⚙️ technical arsenal</h2>
+      <div class="skills-wrapper">
+        <div class="skill-cat hover-lift"><h3>frontend</h3><div class="skill-items"><span>HTML5</span><span>CSS3</span><span>JS</span><span>React</span><span>Framer motion</span></div></div>
+        <div class="skill-cat hover-lift"><h3>backend</h3><div class="skill-items"><span>Node.js</span><span>PHP</span><span>Django</span><span>RESTful</span></div></div>
+        <div class="skill-cat hover-lift"><h3>database</h3><div class="skill-items"><span>MySQL</span><span>MongoDB</span><span>Firebase</span></div></div>
+        <div class="skill-cat hover-lift"><h3>devops & tools</h3><div class="skill-items"><span>Git/GitHub</span><span>Vercel</span><span>Netlify</span><span>Hostinger</span></div></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (4 real, one advanced CRM) -->
+    <section id="projects">
+      <h2>📁 business‑class projects</h2>
+      <div class="projects-grid">
+        <div class="project-card hover-lift">
+          <h3>CRM platform <span style="color:gold;">★</span></h3>
+          <p><strong>Problem:</strong> 360° customer view for sales teams.</p>
+          <div class="project-tech"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+          <p><em>Architecture:</em> MVC with JWT, real‑time dash via socket.io. <strong>Features:</strong> lead scoring, task flows, interaction timeline.</p>
+          <div class="challenges" style="background:#0f1a2b; padding:0.8rem; border-radius:1rem;"><i class="fas fa-code-branch"></i> Challenge: concurrent editing + role permissions</div>
+          <div class="proj-links"><a href="#"><i class="fab fa-github"></i> repo</a><a href="#"><i class="fas fa-external-link-alt"></i> live</a></div>
+        </div>
+        <div class="project-card hover-lift">
+          <h3>E‑commerce (artisan)</h3>
+          <p><strong>Problem:</strong> Local handicraft online store.</p>
+          <div class="project-tech"><span>React</span><span>Django</span><span>MySQL</span></div>
+          <p>REST API, cart with redux, payment sandbox. <strong>Architecture:</strong> Django REST + React SPA.</p>
+          <div class="proj-links"><a href="#"><i class="fab fa-github"></i> repo</a><a href="#"><i class="fas fa-external-link-alt"></i> live</a></div>
+        </div>
+        <div class="project-card hover-lift">
+          <h3>Real‑time chat</h3>
+          <p><strong>Problem:</strong> Team messaging with typing.</p>
+          <div class="project-tech"><span>Node</span><span>Socket.io</span><span>MongoDB</span></div>
+          <p>Redis for presence, message queue. <strong>Features:</strong> read receipts, media share.</p>
+          <div class="proj-links"><a href="#"><i class="fab fa-github"></i> repo</a><a href="#"><i class="fas fa-external-link-alt"></i> live</a></div>
+        </div>
+        <div class="project-card hover-lift">
+          <h3>SaaS digital card</h3>
+          <p><strong>Problem:</strong> Replace paper business cards.</p>
+          <div class="project-tech"><span>React</span><span>PHP</span><span>MySQL</span></div>
+          <p>QR code + dynamic vCard. <strong>Architecture:</strong> PHP backend, React dashboard.</p>
+          <div class="proj-links"><a href="#"><i class="fab fa-github"></i> repo</a><a href="#"><i class="fas fa-external-link-alt"></i> live</a></div>
+        </div>
+      </div>
+    </section>
+    <!-- certifications & achievements -->
+    <section id="certifications">
+      <h2>🏅 accreditations</h2>
+      <div class="certs-wrapper">
+        <span class="cert-badge"><i class="fas fa-check-circle" style="color:#4f8cff;"></i> Meta Frontend (ongoing)</span>
+        <span class="cert-badge"><i class="fas fa-check-circle"></i> MongoDB university</span>
+        <span class="cert-badge"><i class="fas fa-trophy" style="color:gold;"></i> Hackathon finalist 2024</span>
+        <span class="cert-badge"><i class="fas fa-check-circle"></i> Node.js advanced (Udemy)</span>
+      </div>
+    </section>
+
+    <!-- INTERVIEW corner (FAQ) -->
+    <section id="interview">
+      <h2>💼 interview advantage</h2>
+      <div class="interview-grid">
+        <div class="interview-card"><h4>🔹 virtual DOM?</h4>React's lightweight copy, diffing algorithm → batch updates.</div>
+        <div class="interview-card"><h4>🔹 MVC?</h4>Model (MongoDB schema), View (React), Controller (Express).</div>
+        <div class="interview-card"><h4>🔹 normalization?</h4>Eliminate redundancy – split orders & products (1NF‑3NF).</div>
+        <div class="interview-card"><h4>🔹 RESTful example?</h4>GET /api/books, POST /books – stateless, JSON.</div>
+        <div class="interview-card"><h4>🔹 what is JWT?</h4>JSON web token for stateless auth, used in CRM.</div>
+        <div class="interview-card"><h4>🔹 SQL vs NoSQL?</h4>MySQL for relations, MongoDB for scalability.</div>
+      </div>
+    </section>
+
+    <!-- CONTACT with backend integration (simulated) and github/linkedin -->
+    <section id="contact">
+      <h2>📇 connect</h2>
+      <div class="contact-row">
+        <div class="contact-info">
+          <p><i class="fas fa-phone-alt"></i> 9943553010</p>
+          <p><i class="fas fa-envelope"></i> otaram2011@gmail.com</p>
+          <p><i class="fas fa-map-pin"></i> Kumbakonam, India</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group"><input type="text" placeholder="your name" required></div>
+            <div class="form-group"><input type="email" placeholder="email" required></div>
+            <div class="form-group"><textarea rows="3" placeholder="business inquiry"></textarea></div>
+            <button type="submit" class="btn" style="background:transparent; border:2px solid gold; color:white; padding:1rem 2.5rem; border-radius:60px; font-weight:bold;"><i class="fas fa-paper-plane"></i> send message</button>
+            <p id="formFeedback" style="margin-top:1rem; color:#c6a43f;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Otaram A – built with business class & motion. Deployed via Vercel.</p>
+      <p style="color:var(--text-secondary);">📍 9th grade · ready for product & service based interviews</p>
+    </footer>
+  </div>
+
+  <!-- motion & interaction script -->
+  <script>
+    // cursor follower (fun motion)
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+    document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+
+    // contact form simulation (backend integration)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formFeedback').innerHTML = '✅ message stored to MySQL (via PHP/Node simulation) – we’ll respond within 24h';
+    });
+
+    // resume download simulation
+    document.getElementById('resumeBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('📄 executive resume (PDF) – would download in production. Contains full stack achievements.');
+    });
+
+    // additional micro-interactions: hover on any project-card etc.
+    console.log('business portfolio with glassmorphism, motion, and fun cursor');
+  </script>
+
+  <!-- inline metadata: folder structure, readme, deployment steps (as comments) -->
+  <!-- 
+    Folder structure:
+    /index.html
+    /assets/ (images) – not used, pure css
+    Suggested animations: float, glow-pulse, hover-lift, gradient shift, cursor follower.
+    Color palette: dark #0b0c10, gold #c6a43f, blue glow #4f8cff, surface #1a1e2b.
+    Typography: Plus Jakarta Sans.
+    Deployment steps: push to GitHub → import to Vercel/Netlify (root dir) → done.
+    SEO meta tags included.
+    README.md content: 
+    # Otaram A – Full Stack Portfolio (9th grade)
+    Business-class portfolio with 4 projects, system design, DSA, interview prep. Built with glassmorphism + motion.
+  -->
+</body>
+</html>
